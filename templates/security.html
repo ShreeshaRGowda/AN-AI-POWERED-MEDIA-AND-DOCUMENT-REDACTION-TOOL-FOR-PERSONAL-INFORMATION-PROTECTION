@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security - AI Redaction Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            color: white;
+            min-height: 100vh;
+            /* Added page load animation */
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Added security-themed animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes securityPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(139, 92, 246, 0.6); }
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            /* Added nav transition */
+            transition: all 0.3s ease;
+        }
+
+        .nav:hover {
+            background: rgba(0, 0, 0, 0.98);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8b5cf6;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            /* Added nav link effects */
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #8b5cf6;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .main-content {
+            padding: 8rem 2rem 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            /* Added content animation */
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            /* Added hero animation */
+            animation: slideInUp 1s ease-out 0.4s both;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            /* Added security-themed animation */
+            background-size: 200% 200%;
+            animation: shimmer 3s ease-in-out infinite, slideInUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .security-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            /* Added section animations */
+            animation: slideInUp 1s ease-out calc(1.2s + var(--delay, 0s)) both;
+            transition: all 0.3s ease;
+        }
+
+        .security-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .security-section:nth-child(3) { --delay: 0.1s; }
+        .security-section:nth-child(4) { --delay: 0.2s; }
+        .security-section:nth-child(5) { --delay: 0.3s; }
+        .security-section:nth-child(6) { --delay: 0.4s; }
+        .security-section:nth-child(7) { --delay: 0.5s; }
+
+        .security-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+            /* Added grid animation */
+            animation: slideInUp 1s ease-out 0.8s both;
+        }
+
+        .security-card {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            /* Added card animations */
+            transition: all 0.3s ease;
+            animation: slideInUp 0.6s ease-out calc(1s + var(--card-delay, 0s)) both;
+        }
+
+        .security-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            animation: securityPulse 2s ease-in-out infinite;
+        }
+
+        .security-card:nth-child(1) { --card-delay: 0s; }
+        .security-card:nth-child(2) { --card-delay: 0.1s; }
+        .security-card:nth-child(3) { --card-delay: 0.2s; }
+        .security-card:nth-child(4) { --card-delay: 0.3s; }
+
+        .security-icon {
+            font-size: 3rem;
+            color: #8b5cf6;
+            margin-bottom: 1rem;
+            /* Added icon animation */
+            transition: all 0.3s ease;
+        }
+
+        .security-card:hover .security-icon {
+            transform: rotate(360deg) scale(1.2);
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+        }
+
+        .security-section h2 {
+            color: #8b5cf6;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .security-section h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .security-section p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .security-section ul {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .security-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .security-section {
+                padding: 2rem;
+            }
+
+            .security-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">AI REDACTION</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/features">Features</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/help">Help</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="/security">Security</a></li>
+                <li><a href="/support">Support</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero">
+            <h1>SECURITY</h1>
+            <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.8);">Enterprise-grade security for your sensitive data</p>
+        </div>
+
+        <div class="security-grid">
+            <div class="security-card">
+                <div class="security-icon">🔒</div>
+                <h3>End-to-End Encryption</h3>
+                <p>All data is encrypted using AES-256 encryption during transmission and processing</p>
+            </div>
+
+            <div class="security-card">
+                <div class="security-icon">🗑️</div>
+                <h3>Automatic Deletion</h3>
+                <p>Files are automatically deleted within minutes of processing completion</p>
+            </div>
+
+            <div class="security-card">
+                <div class="security-icon">🛡️</div>
+                <h3>Zero Storage Policy</h3>
+                <p>We never store your original or processed images on our servers</p>
+            </div>
+
+            <div class="security-card">
+                <div class="security-icon">🔐</div>
+                <h3>Secure Processing</h3>
+                <p>All processing happens in isolated, secure environments with no external access</p>
+            </div>
+        </div>
+
+        <div class="security-section">
+            <h2>Data Protection Measures</h2>
+            <h3>Encryption Standards</h3>
+            <p>We use industry-standard encryption protocols to protect your data:</p>
+            <ul>
+                <li><strong>TLS 1.3:</strong> All data transmission is encrypted using the latest TLS protocol</li>
+                <li><strong>AES-256:</strong> Files are encrypted with military-grade AES-256 encryption</li>
+                <li><strong>RSA-4096:</strong> Key exchange uses RSA-4096 bit encryption</li>
+            </ul>
+
+            <h3>Server Security</h3>
+            <p>Our infrastructure is protected by multiple layers of security:</p>
+            <ul>
+                <li>24/7 monitoring and intrusion detection</li>
+                <li>Regular security audits and penetration testing</li>
+                <li>Isolated processing environments</li>
+                <li>Automated threat detection and response</li>
+            </ul>
+        </div>
+
+        <div class="security-section">
+            <h2>Compliance & Certifications</h2>
+            <p>Our security practices meet or exceed industry standards:</p>
+            <ul>
+                <li><strong>SOC 2 Type II:</strong> Audited for security, availability, and confidentiality</li>
+                <li><strong>GDPR Compliant:</strong> Full compliance with European data protection regulations</li>
+                <li><strong>CCPA Compliant:</strong> Meets California Consumer Privacy Act requirements</li>
+                <li><strong>HIPAA Ready:</strong> Suitable for healthcare document processing</li>
+            </ul>
+        </div>
+
+        <div class="security-section">
+            <h2>Access Controls</h2>
+            <h3>Zero Trust Architecture</h3>
+            <p>We implement a zero-trust security model where:</p>
+            <ul>
+                <li>No system or user is trusted by default</li>
+                <li>Every access request is verified and authenticated</li>
+                <li>Minimal access privileges are granted</li>
+                <li>All activities are logged and monitored</li>
+            </ul>
+
+            <h3>Employee Access</h3>
+            <p>Our employees have no access to your uploaded files:</p>
+            <ul>
+                <li>Automated processing with no human intervention</li>
+                <li>Strict access controls and background checks</li>
+                <li>Regular security training and awareness programs</li>
+                <li>Multi-factor authentication for all systems</li>
+            </ul>
+        </div>
+
+        <div class="security-section">
+            <h2>Incident Response</h2>
+            <p>In the unlikely event of a security incident:</p>
+            <ul>
+                <li><strong>Immediate Response:</strong> 24/7 security team responds within minutes</li>
+                <li><strong>Containment:</strong> Affected systems are immediately isolated</li>
+                <li><strong>Investigation:</strong> Forensic analysis to determine scope and cause</li>
+                <li><strong>Notification:</strong> Affected users are notified within 72 hours</li>
+                <li><strong>Remediation:</strong> Comprehensive fixes and security improvements</li>
+            </ul>
+        </div>
+
+        <div class="security-section">
+            <h2>Security Best Practices for Users</h2>
+            <p>To maximize your security when using our tool:</p>
+            <ul>
+                <li>Use a secure, up-to-date browser</li>
+                <li>Ensure you're on a secure network connection</li>
+                <li>Log out of shared devices after use</li>
+                <li>Report any suspicious activity immediately</li>
+                <li>Keep your devices and software updated</li>
+            </ul>
+        </div>
+    </main>
+</body>
+</html>

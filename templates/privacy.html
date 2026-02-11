@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - AI Redaction Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            color: white;
+            min-height: 100vh;
+            /* Added smooth page load animation */
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Added page animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            /* Added nav hover effect */
+            transition: all 0.3s ease;
+        }
+
+        .nav:hover {
+            background: rgba(0, 0, 0, 0.98);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8b5cf6;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            /* Added nav link effects */
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #8b5cf6;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .main-content {
+            padding: 8rem 2rem 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            /* Added content animation */
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            /* Added hero animation */
+            animation: slideInUp 1s ease-out 0.4s both;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            /* Added animated gradient */
+            background-size: 200% 200%;
+            animation: shimmer 3s ease-in-out infinite, slideInUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .privacy-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            /* Added section animations */
+            animation: slideInUp 1s ease-out calc(0.8s + var(--delay, 0s)) both;
+            transition: all 0.3s ease;
+        }
+
+        .privacy-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .privacy-section:nth-child(3) { --delay: 0.1s; }
+        .privacy-section:nth-child(4) { --delay: 0.2s; }
+        .privacy-section:nth-child(5) { --delay: 0.3s; }
+        .privacy-section:nth-child(6) { --delay: 0.4s; }
+        .privacy-section:nth-child(7) { --delay: 0.5s; }
+        .privacy-section:nth-child(8) { --delay: 0.6s; }
+
+        .privacy-section h2 {
+            color: #8b5cf6;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .privacy-section h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .privacy-section p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .privacy-section ul {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .privacy-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            /* Added highlight box animation */
+            animation: pulse 2s ease-in-out infinite, slideInUp 1s ease-out 0.6s both;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-box:hover {
+            background: rgba(139, 92, 246, 0.2);
+            transform: scale(1.02);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .privacy-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">AI REDACTION</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/features">Features</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/help">Help</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="/security">Security</a></li>
+                <li><a href="/support">Support</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero">
+            <h1>PRIVACY POLICY</h1>
+            <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.8);">Your privacy is our top priority</p>
+        </div>
+
+        <div class="highlight-box">
+            <h3>Privacy First Commitment</h3>
+            <p>We are committed to protecting your privacy. All image processing happens securely, and your files are automatically deleted after processing. We never store, share, or access your sensitive documents.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Information We Collect</h2>
+            <h3>Images and Documents</h3>
+            <p>When you use our redaction tool, you may upload images or capture photos containing sensitive information. These files are processed temporarily and automatically deleted from our servers immediately after processing.</p>
+
+            <h3>Technical Information</h3>
+            <p>We may collect basic technical information including:</p>
+            <ul>
+                <li>Browser type and version</li>
+                <li>Operating system</li>
+                <li>IP address (anonymized)</li>
+                <li>Usage statistics (anonymized)</li>
+            </ul>
+        </div>
+
+        <div class="privacy-section">
+            <h2>How We Use Your Information</h2>
+            <p>Your uploaded images and documents are used solely for the purpose of redaction processing. We use this information to:</p>
+            <ul>
+                <li>Detect and redact sensitive information in your documents</li>
+                <li>Provide you with the processed, redacted files</li>
+                <li>Improve our AI algorithms (using anonymized, non-sensitive data only)</li>
+            </ul>
+
+            <p><strong>We never:</strong></p>
+            <ul>
+                <li>Store your original or processed images permanently</li>
+                <li>Share your documents with third parties</li>
+                <li>Use your sensitive information for any purpose other than redaction</li>
+                <li>Train our AI models on your specific documents</li>
+            </ul>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Data Security</h2>
+            <h3>Encryption</h3>
+            <p>All data transmission is encrypted using industry-standard SSL/TLS protocols. Your files are encrypted both in transit and during processing.</p>
+
+            <h3>Automatic Deletion</h3>
+            <p>All uploaded files are automatically deleted from our servers within minutes of processing completion. No copies are retained.</p>
+
+            <h3>Secure Processing</h3>
+            <p>Our processing servers are secured with enterprise-grade security measures and are regularly audited for compliance.</p>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Your Rights</h2>
+            <p>You have the right to:</p>
+            <ul>
+                <li>Know what information we collect and how it's used</li>
+                <li>Request deletion of any data (though files are auto-deleted)</li>
+                <li>Opt-out of analytics and usage tracking</li>
+                <li>Contact us with privacy concerns</li>
+            </ul>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Third-Party Services</h2>
+            <p>We use minimal third-party services, and none have access to your uploaded documents:</p>
+            <ul>
+                <li>Analytics services (anonymized data only)</li>
+                <li>Content delivery networks for faster loading</li>
+                <li>Security monitoring services</li>
+            </ul>
+        </div>
+
+        <div class="privacy-section">
+            <h2>Contact Us</h2>
+            <p>If you have any questions about this Privacy Policy or our data practices, please contact us at:</p>
+            <p><strong>Email:</strong> privacy@airedaction.com</p>
+            <p><strong>Last Updated:</strong> January 2024</p>
+        </div>
+    </main>
+</body>
+</html>

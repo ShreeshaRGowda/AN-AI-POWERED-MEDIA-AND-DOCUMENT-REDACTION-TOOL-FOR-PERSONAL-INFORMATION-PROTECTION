@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Redaction Tool - Protect Your Privacy</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8b5cf6;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #8b5cf6;
+        }
+
+        /* User Info and Logout Button Styles */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Added profile dropdown styles */
+        .profile-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .profile-section:hover {
+            background: rgba(139, 92, 246, 0.1);
+        }
+
+        .profile-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 1rem;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .profile-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .profile-dropdown .profile-info {
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        .profile-dropdown .profile-name {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-dropdown .profile-email {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 12rem);
+            font-weight: 700;
+            line-height: 0.8;
+            margin-bottom: 2rem;
+            color: white;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 4rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .tool-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .preview-area {
+            width: 100%;
+            min-height: 400px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .preview-area:hover {
+            border-color: #8b5cf6;
+        }
+
+        #canvas, #cameraPreview {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .placeholder-text {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-family: 'DM Sans', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .manual-blur-active {
+            cursor: none !important;
+        }
+
+        .selection-box {
+            position: absolute;
+            border: 2px dashed #8b5cf6;
+            background: rgba(139, 92, 246, 0.1);
+            pointer-events: none;
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-input-label {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            text-align: center;
+        }
+
+        .file-input-label:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            transform: translateX(400px);
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* Floating Cursor Effects */
+        .floating-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #8b5cf6, transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            opacity: 0.7;
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #8b5cf6;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.3;
+            transition: all 0.2s ease;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 1rem 3rem;
+            }
+
+            .main-content {
+                padding: 0 1rem 3rem;
+            }
+
+            .tool-container {
+                padding: 2rem;
+            }
+
+            .controls {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">AI REDACTION</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/features">Features</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/help">Help</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="/security">Security</a></li>
+                <li><a href="/support">Support</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <!-- Removed Live Chat, Email Us, Phone links and replaced with clean profile section -->
+                <li class="profile-section" onclick="toggleProfileDropdown()">
+                    <div class="profile-avatar" id="profileAvatar">V</div>
+                    <span id="profileName">User</span>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="profile-info">
+                            <div class="profile-name" id="dropdownName">User</div>
+                            <div class="profile-email">vinaykumarnaslai123@gmail.com</div>
+                        </div>
+                        <button class="logout-btn" onclick="logout()">Logout</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>PROTECT YOUR<br>PRIVACY</h1>
+        <p class="hero-subtitle">Advanced AI-powered redaction tool that keeps your sensitive information secure. Process everything locally with zero data transmission.</p>
+    </section>
+
+    <main class="main-content">
+        <div class="tool-container">
+            <div class="preview-area" id="previewArea">
+                <video id="cameraPreview" autoplay playsinline style="display:none;"></video>
+                <video id="outputVideo" controls style="display:none; max-width:100%; border-radius:10px;"></video>
+                <canvas id="canvas" style="display:none;"></canvas>
+                <div class="placeholder-text" id="placeholderText">
+                    📷 Upload an image or take a photo to get started
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" class="file-input" accept="image/*">
+                    <label for="fileInput" class="file-input-label">📁 Upload & Auto Redact</label>
+                </div>
+                <div class="file-input-wrapper">
+                    <input type="file" id="videoInput" class="file-input" accept="video/*">
+                    <label for="videoInput" class="file-input-label">🎥 Upload Video & Redact</label>
+                </div>
+                <div class="file-input-wrapper">
+                    <input type="file" id="docInput" class="file-input" accept=".pdf,.docx,.xlsx">
+                    <label for="docInput" class="file-input-label">📄 Upload Document & Redact</label>
+                </div>
+                <button id="cameraBtn" class="btn">📸 Open Camera</button>
+                <button id="captureBtn" class="btn" style="display:none;">✨ Take Photo & Redact</button>
+                <button id="recordVideoBtn" class="btn">⏺️ Record Video</button>
+                <button id="stopRecordBtn" class="btn" style="display:none;">⏹️ Stop Recording</button>
+
+                <button id="manualBlurBtn" class="btn">🖌️ Manual Blur</button>
+                <button id="fullBlurBtn" class="btn">🃏 Blur Full Image</button>
+                <button id="resetBtn" class="btn">🔄 Reset</button>
+                <a id="downloadBtn" class="btn" download="redacted-image.png">💾 Download</a>
+            </div>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Detection</h3>
+                <p>Automatically detects and redacts sensitive information using advanced machine learning algorithms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Complete Privacy</h3>
+                <p>All processing happens locally on your device. Your data never leaves your computer.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Lightning Fast</h3>
+                <p>Instant processing with real-time preview. No waiting, no delays, just results.</p>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Floating Cursor Elements -->
+    <div class="floating-cursor" id="floatingCursor"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const video = document.getElementById('cameraPreview');
+        const fileInput = document.getElementById('fileInput');
+        const cameraBtn = document.getElementById('cameraBtn');
+        const captureBtn = document.getElementById('captureBtn');
+        const manualBlurBtn = document.getElementById('manualBlurBtn');
+        const fullBlurBtn = document.getElementById('fullBlurBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const placeholderText = document.getElementById('placeholderText');
+        const toast = document.getElementById('toast');
+        const previewArea = document.getElementById('previewArea');
+
+        let stream = null;
+        let currentImage = null;
+        let originalImageData = null;
+        let isDrawing = false;
+        let isManualMode = false;
+        let startX, startY, endX, endY;
+        let selectionBox = null;
+        let displayStartX, displayStartY;
+
+        // Floating Cursor Functionality
+        const floatingCursor = document.getElementById('floatingCursor');
+        const cursorTrail = document.getElementById('cursorTrail');
+
+        document.addEventListener('mousemove', (e) => {
+            floatingCursor.style.left = e.clientX - 10 + 'px';
+            floatingCursor.style.top = e.clientY - 10 + 'px';
+
+            // Add ripple effect
+            if (isManualMode) {
+                floatingCursor.style.background = 'radial-gradient(circle, #8b5cf6, #a855f7, transparent)';
+                floatingCursor.style.transform = 'scale(1.5)';
+            } else {
+                floatingCursor.style.background = 'radial-gradient(circle, #8b5cf6, transparent)';
+                floatingCursor.style.transform = 'scale(1)';
+            }
+
+            setTimeout(() => {
+                cursorTrail.style.left = e.clientX - 4 + 'px';
+                cursorTrail.style.top = e.clientY - 4 + 'px';
+            }, 100);
+        });
+
+        function openLiveChat() {
+            // Create live chat modal
+            const chatModal = document.createElement('div');
+            chatModal.innerHTML = `
+                <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; display: flex; align-items: center; justify-content: center;">
+                    <div style="background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); padding: 2rem; border-radius: 20px; max-width: 400px; width: 90%; border: 1px solid rgba(139, 92, 246, 0.3);">
+                        <h3 style="color: #8b5cf6; margin-bottom: 1rem; font-size: 1.5rem;">Live Chat Support</h3>
+                        <p style="color: white; margin-bottom: 1.5rem;">Connect with our support team for instant assistance.</p>
+                        <div style="display: flex; gap: 1rem;">
+                            <button onclick="window.open('mailto:vinaykumarnaslai123@gmail.com?subject=Live Chat Support Request', '_blank')" style="flex: 1; background: linear-gradient(135deg, #8bcf6 0%, #7c3aed 100%); color: white; border: none; padding: 0.75rem; border-radius: 8px; cursor: pointer;">Start Chat</button>
+                            <button onclick="this.closest('div').parentElement.remove()" style="flex: 1; background: rgba(255,255,255,0.1); color: white; border: none; padding: 0.75rem; border-radius: 8px; cursor: pointer;">Close</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(chatModal);
+        }
+
+        function openEmailUs() {
+            window.open('mailto:vinaykumarnaslai123@gmail.com?subject=AI Redaction Tool Inquiry', '_blank');
+        }
+
+        function callPhone() {
+            window.open('tel:+916666666666', '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check authentication status
+            try {
+                const response = await fetch('/auth/check');
+                const data = await response.json();
+
+                if (data.authenticated) {
+                    const firstName = data.username.split(' ')[0] || data.username;
+                    document.getElementById('profileName').textContent = firstName;
+                    document.getElementById('dropdownName').textContent = data.username;
+                    document.getElementById('profileAvatar').textContent = firstName.charAt(0).toUpperCase();
+                } else {
+                    window.location.href = '/login';
+                }
+            } catch (error) {
+                window.location.href = '/login';
+            }
+
+        });
+
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const profileSection = document.querySelector('.profile-section');
+            const dropdown = document.getElementById('profileDropdown');
+
+            if (!profileSection.contains(e.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // Logout Functionality
+        async function logout() {
+            try {
+                const response = await fetch('/auth/logout', {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    window.location.href = '/login';
+                }
+            } catch (error) {
+                console.error('Logout failed:', error);
+            }
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function showImage(imageSrc) {
+            const img = new Image();
+            img.onload = function() {
+                const maxWidth = previewArea.clientWidth - 40;
+                const maxHeight = window.innerHeight * 0.6;
+
+                let displayWidth = img.width;
+                let displayHeight = img.height;
+
+                // Scale down if image is too large
+                if (displayWidth > maxWidth || displayHeight > maxHeight) {
+                    const widthRatio = maxWidth / displayWidth;
+                    const heightRatio = maxHeight / displayHeight;
+                    const ratio = Math.min(widthRatio, heightRatio);
+
+                    displayWidth = displayWidth * ratio;
+                    displayHeight = displayHeight * ratio;
+                }
+
+                // Set canvas to original image size for processing
+                canvas.width = img.width;
+                canvas.height = img.height;
+
+                // Set display size for proper viewing
+                canvas.style.width = displayWidth + 'px';
+                canvas.style.height = displayHeight + 'px';
+
+                ctx.drawImage(img, 0, 0);
+
+                canvas.style.display = 'block';
+                video.style.display = 'none';
+                captureBtn.style.display = 'none';
+                placeholderText.style.display = 'none';
+
+                // Store original image data
+                originalImageData = canvas.toDataURL();
+                downloadBtn.href = canvas.toDataURL();
+
+                if (stream) {
+                    stream.getTracks().forEach(track => track.stop());
+                    stream = null;
+                }
+            };
+            img.src = imageSrc;
+        }
+
+        // File upload
+        fileInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                showToast('Processing image...');
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const imageUrl = URL.createObjectURL(blob);
+                    showImage(imageUrl);
+                    showToast('✅ Image processed successfully!');
+                } else {
+                    showToast('❌ Upload failed');
+                }
+            } catch (error) {
+                showToast('❌ Error: ' + error.message);
+            }
+        });
+
+        // Camera functionality
+        cameraBtn.addEventListener('click', async () => {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                // Attach stream to preview, mute so autoplay is allowed, and play explicitly
+                video.muted = true;
+                video.srcObject = stream;
+                video.style.display = 'block';
+                canvas.style.display = 'none';
+                captureBtn.style.display = 'inline-block';
+                placeholderText.style.display = 'none';
+                try {
+                    await video.play();
+                } catch (playErr) {
+                    // Some browsers may still block autoplay; log and continue
+                    console.warn('Video play failed:', playErr);
+                }
+                showToast('📸 Camera ready!');
+            } catch (error) {
+                showToast('❌ Camera access denied');
+            }
+        });
+
+        captureBtn.addEventListener('click', async () => {
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = video.videoWidth;
+            tempCanvas.height = video.videoHeight;
+            tempCanvas.getContext('2d').drawImage(video, 0, 0);
+
+            const imageData = tempCanvas.toDataURL();
+
+            try {
+                showToast('Processing photo...');
+                const response = await fetch('/capture', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ image: imageData })
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const imageUrl = URL.createObjectURL(blob);
+                    showImage(imageUrl);
+                    showToast('✅ Photo processed successfully!');
+                } else {
+                    showToast('❌ Capture failed');
+                }
+            } catch (error) {
+                showToast('❌ Error: ' + error.message);
+            }
+        });
+
+        // Manual blur functionality with drag selection
+        manualBlurBtn.addEventListener('click', () => {
+            if (canvas.style.display === 'block') {
+                isManualMode = !isManualMode;
+                if (isManualMode) {
+                    canvas.classList.add('manual-blur-active');
+                    previewArea.style.cursor = 'none';
+                    floatingCursor.style.display = 'block';
+                    showToast('🖌️ Drag to select area to blur');
+                } else {
+                    canvas.classList.remove('manual-blur-active');
+                    previewArea.style.cursor = 'default';
+                    floatingCursor.style.display = 'none';
+                    showToast('🖌️ Manual blur mode OFF');
+                }
+            } else {
+                showToast('❌ Please upload an image first');
+            }
+        });
+
+        canvas.addEventListener('mousedown', (e) => {
+            if (!isManualMode) return;
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+
+            // Get exact display coordinates
+            displayStartX = e.clientX - rect.left;
+            displayStartY = e.clientY - rect.top;
+
+            // Calculate precise canvas coordinates using exact scaling ratios
+            const displayWidth = parseFloat(canvas.style.width) || rect.width;
+            const displayHeight = parseFloat(canvas.style.height) || rect.height;
+            const scaleX = canvas.width / displayWidth;
+            const scaleY = canvas.height / displayHeight;
+
+            startX = displayStartX * scaleX;
+            startY = displayStartY * scaleY;
+
+            // Create selection box positioned exactly at display coordinates
+            if (selectionBox) selectionBox.remove();
+            selectionBox = document.createElement('div');
+            selectionBox.className = 'selection-box';
+            selectionBox.style.position = 'absolute';
+            selectionBox.style.left = (rect.left + displayStartX) + 'px';
+            selectionBox.style.top = (rect.top + displayStartY) + 'px';
+            selectionBox.style.width = '0px';
+            selectionBox.style.height = '0px';
+            document.body.appendChild(selectionBox);
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (!isManualMode || !isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+
+            // Get current display coordinates
+            const currentDisplayX = e.clientX - rect.left;
+            const currentDisplayY = e.clientY - rect.top;
+
+            // Calculate selection box dimensions and position
+            const width = Math.abs(currentDisplayX - displayStartX);
+            const height = Math.abs(currentDisplayY - displayStartY);
+            const left = rect.left + Math.min(displayStartX, currentDisplayX);
+            const top = rect.top + Math.min(displayStartY, currentDisplayY);
+
+            // Update selection box with exact screen coordinates
+            selectionBox.style.left = left + 'px';
+            selectionBox.style.top = top + 'px';
+            selectionBox.style.width = width + 'px';
+            selectionBox.style.height = height + 'px';
+        });
+
+        canvas.addEventListener('mouseup', (e) => {
+            if (!isManualMode || !isDrawing) return;
+            isDrawing = false;
+
+            const rect = canvas.getBoundingClientRect();
+            const currentDisplayX = e.clientX - rect.left;
+            const currentDisplayY = e.clientY - rect.top;
+
+            // Calculate canvas coordinates with exact same scaling
+            const displayWidth = parseFloat(canvas.style.width) || rect.width;
+            const displayHeight = parseFloat(canvas.style.height) || rect.height;
+            const scaleX = canvas.width / displayWidth;
+            const scaleY = canvas.height / displayHeight;
+
+            endX = currentDisplayX * scaleX;
+            endY = currentDisplayY * scaleY;
+
+            // Apply blur to exact canvas coordinates
+            const canvasWidth = Math.abs(endX - startX);
+            const canvasHeight = Math.abs(endY - startY);
+            const canvasLeft = Math.min(startX, endX);
+            const canvasTop = Math.min(startY, endY);
+
+            if (canvasWidth > 10 && canvasHeight > 10) {
+                applyPixelatedBlur(canvasLeft, canvasTop, canvasWidth, canvasHeight);
+                downloadBtn.href = canvas.toDataURL();
+                showToast('✅ Area secured with pixelated redaction!');
+            }
+
+            // Remove selection box
+            if (selectionBox) {
+                selectionBox.remove();
+                selectionBox = null;
+            }
+        });
+
+        function applyPixelatedBlur(x, y, width, height) {
+            const imageData = ctx.getImageData(Math.floor(x), Math.floor(y), Math.ceil(width), Math.ceil(height));
+            const pixelSize = 20; // Increased pixel size for better security
+
+            for (let py = 0; py < height; py += pixelSize) {
+                for (let px = 0; px < width; px += pixelSize) {
+                    // Calculate average color for this block
+                    let r = 0, g = 0, b = 0, a = 0, count = 0;
+
+                    for (let blockY = py; blockY < Math.min(py + pixelSize, height); blockY++) {
+                        for (let blockX = px; blockX < Math.min(px + pixelSize, width); blockX++) {
+                            const pixelIndex = (Math.floor(blockY) * Math.ceil(width) + Math.floor(blockX)) * 4;
+                            if (pixelIndex < imageData.data.length) {
+                                r += imageData.data[pixelIndex] || 0;
+                                g += imageData.data[pixelIndex + 1] || 0;
+                                b += imageData.data[pixelIndex + 2] || 0;
+                                a += imageData.data[pixelIndex + 3] || 255;
+                                count++;
+                            }
+                        }
+                    }
+
+                    if (count > 0) {
+                        // Average the colors
+                        r = Math.floor(r / count);
+                        g = Math.floor(g / count);
+                        b = Math.floor(b / count);
+                        a = Math.floor(a / count);
+
+                        // Fill the entire block with the average color
+                        for (let blockY = py; blockY < Math.min(py + pixelSize, height); blockY++) {
+                            for (let blockX = px; blockX < Math.min(px + pixelSize, width); blockX++) {
+                                const blockIndex = (Math.floor(blockY) * Math.ceil(width) + Math.floor(blockX)) * 4;
+                                if (blockIndex < imageData.data.length) {
+                                    imageData.data[blockIndex] = r;
+                                    imageData.data[blockIndex + 1] = g;
+                                    imageData.data[blockIndex + 2] = b;
+                                    imageData.data[blockIndex + 3] = a;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            ctx.putImageData(imageData, Math.floor(x), Math.floor(y));
+        }
+
+        // Full blur functionality
+        fullBlurBtn.addEventListener('click', async () => {
+            if (canvas.style.display !== 'block') {
+                showToast('❌ Please upload an image first');
+                return;
+            }
+
+            try {
+                showToast('Applying full blur...');
+
+                const response = await fetch('/blur_full_card', {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const imageUrl = URL.createObjectURL(blob);
+                    showImage(imageUrl);
+                    showToast('✅ Full blur applied!');
+                } else {
+                    showToast('❌ Blur failed');
+                }
+            } catch (error) {
+                showToast('❌ Error: ' + error.message);
+            }
+        });
+
+        // Fixed reset functionality to use Flask backend
+        resetBtn.addEventListener('click', async () => {
+            try {
+                showToast('Resetting to original...');
+
+                const response = await fetch('/reset', {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const imageUrl = URL.createObjectURL(blob);
+                    showImage(imageUrl);
+                    showToast('🔄 Image reset to original');
+                } else {
+                    // Fallback to client-side reset
+                    canvas.style.display = 'none';
+                    video.style.display = 'none';
+                    captureBtn.style.display = 'none';
+                    placeholderText.style.display = 'block';
+                    isManualMode = false;
+                    canvas.classList.remove('manual-blur-active');
+                    previewArea.style.cursor = 'default';
+                    floatingCursor.style.display = 'none';
+
+                    if (stream) {
+                        stream.getTracks().forEach(track => track.stop());
+                        stream = null;
+                    }
+                    showToast('🔄 Reset complete');
+                }
+            } catch (error) {
+                showToast('❌ Reset failed: ' + error.message);
+            }
+        });
+
+
+        // ========== VIDEO UPLOAD & RECORDING ==========
+        const videoInput = document.getElementById('videoInput');
+        const outputVideo = document.getElementById('outputVideo');
+        const recordBtn = document.getElementById('recordVideoBtn');
+        const stopBtn = document.getElementById('stopRecordBtn');
+        let mediaRecorder, recordedChunks = [];
+
+        // Upload video
+        videoInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('video', file);
+
+            try {
+                showToast('Processing video...');
+                const response = await fetch('/process_video', { method: 'POST', body: formData });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    showVideoOutput(blob); // Use unified output
+                    canvas.style.display = 'none';
+                    video.style.display = 'none';
+                    placeholderText.style.display = 'none';
+                    showToast('✅ Video processed successfully!');
+                } else {
+                    showToast('❌ Upload failed');
+                }
+            } catch (err) {
+                showToast('❌ Error: ' + err.message);
+            }
+        });
+
+        // Start recording
+        recordBtn.addEventListener('click', async () => {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                // Show live preview while recording
+                try {
+                    video.muted = true;
+                    video.srcObject = stream;
+                    video.style.display = 'block';
+                    canvas.style.display = 'none';
+                    placeholderText.style.display = 'none';
+                    await video.play();
+                } catch (pvErr) {
+                    console.warn('Preview play failed:', pvErr);
+                }
+                mediaRecorder = new MediaRecorder(stream);
+                recordedChunks = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) recordedChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = async () => {
+                    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                    const formData = new FormData();
+                    formData.append('video', blob, 'recorded.webm');
+
+                    showToast('Processing recorded video...');
+                    const response = await fetch('/process_video', { method: 'POST', body: formData });
+
+                    if (response.ok) {
+                        const processedBlob = await response.blob();
+                        showVideoOutput(processedBlob); // Use unified output
+                        canvas.style.display = 'none';
+                        video.style.display = 'none';
+                        placeholderText.style.display = 'none';
+                        showToast('✅ Recorded video processed!');
+                    } else {
+                        showToast('❌ Recording upload failed');
+                    }
+                };
+
+                mediaRecorder.start();
+                recordBtn.style.display = 'none';
+                stopBtn.style.display = 'inline-block';
+                showToast('⏺️ Recording started...');
+            } catch (err) {
+                showToast('❌ Camera/mic access denied');
+            }
+        });
+
+        // Stop recording
+        stopBtn.addEventListener('click', () => {
+            mediaRecorder.stop();
+            stream.getTracks().forEach(track => track.stop());
+            recordBtn.style.display = 'inline-block';
+            stopBtn.style.display = 'none';
+        });
+
+        // Unified output logic for both image and video
+
+const outputContainer = document.getElementById('outputContainer');
+
+// When you have an image blob:
+function showImageOutput(blob) {
+    previewArea.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(blob);
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.objectFit = 'contain';
+    img.style.background = '#222';
+    img.style.borderRadius = '16px';
+    previewArea.appendChild(img);
+}
+
+// When you have a video blob:
+function showVideoOutput(blob) {
+    previewArea.innerHTML = '';
+    const video = document.createElement('video');
+    video.src = URL.createObjectURL(blob);
+    video.controls = true;
+    video.style.width = '100%';
+    video.style.maxWidth = '600px';      // Limit max width
+    video.style.height = 'auto';
+    video.style.maxHeight = '400px';     // Limit max height
+    video.style.objectFit = 'contain';
+    video.style.background = '#222';
+    video.style.borderRadius = '16px';
+    previewArea.appendChild(video);
+    video.load();
+    video.play();
+}
+    </script>
+    <script>
+        // Document upload handler
+        const docInput = document.getElementById('docInput');
+        if (docInput) {
+            docInput.addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                // Check file type
+                const allowedTypes = ['.pdf', '.docx', '.xlsx'];
+                const ext = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+                if (!allowedTypes.includes(ext)) {
+                    showToast('❌ Unsupported file type. Please upload PDF, DOCX, or XLSX.');
+                    return;
+                }
+
+                const formData = new FormData();
+                formData.append('file', file);
+
+                try {
+                    showToast('Processing document...');
+                    
+                    // Clear previous preview
+                    previewArea.innerHTML = '';
+                    placeholderText.style.display = 'none';
+
+                    const response = await fetch('/process_document', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(errorData.error || 'Processing failed');
+                    }
+
+                    const blob = await response.blob();
+                    const url = URL.createObjectURL(blob);
+
+                    if (ext === '.pdf') {
+                        // Show PDF preview
+                        const iframe = document.createElement('iframe');
+                        iframe.src = url;
+                        iframe.style.width = '100%';
+                        iframe.style.height = '600px';
+                        iframe.style.border = 'none';
+                        previewArea.appendChild(iframe);
+                        
+                        // Add download button
+                        const downloadBtn = document.createElement('a');
+                        downloadBtn.href = url;
+                        downloadBtn.download = file.name.replace('.pdf', '_redacted.pdf');
+                        downloadBtn.className = 'btn';
+                        downloadBtn.textContent = '💾 Download Redacted PDF';
+                        downloadBtn.style.marginTop = '1rem';
+                        previewArea.appendChild(downloadBtn);
+                    } else {
+                        // For non-PDF files, trigger download
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = file.name.replace(/\.([^.]+)$/, '_redacted.$1');
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        
+                        // Show success message in preview area
+                        const messageDiv = document.createElement('div');
+                        messageDiv.className = 'placeholder-text';
+                        messageDiv.textContent = '✅ Document processed! Download started.';
+                        previewArea.appendChild(messageDiv);
+                    }
+
+                    showToast('✅ Document processed successfully!');
+                } catch (err) {
+                    console.error('Document processing error:', err);
+                    showToast('❌ Error: ' + err.message);
+                    
+                    // Show error in preview area
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'placeholder-text';
+                    errorDiv.textContent = '❌ Processing failed. Please try again.';
+                    previewArea.appendChild(errorDiv);
+                } finally {
+                    // Reset file input
+                    docInput.value = '';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

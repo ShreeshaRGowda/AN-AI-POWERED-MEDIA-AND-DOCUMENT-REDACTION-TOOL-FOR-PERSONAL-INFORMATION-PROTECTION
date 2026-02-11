@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - AI Redaction Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            color: white;
+            min-height: 100vh;
+            /* Added page load animation */
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Added support-themed animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            /* Added nav transition */
+            transition: all 0.3s ease;
+        }
+
+        .nav:hover {
+            background: rgba(0, 0, 0, 0.98);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8b5cf6;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            /* Added nav link effects */
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #8b5cf6;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .main-content {
+            padding: 8rem 2rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            /* Added content animation */
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            /* Added hero animation */
+            animation: slideInUp 1s ease-out 0.4s both;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            /* Added support-themed animation */
+            background-size: 200% 200%;
+            animation: shimmer 3s ease-in-out infinite, slideInUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+            /* Added grid animation */
+            animation: slideInUp 1s ease-out 0.8s both;
+        }
+
+        .support-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            /* Added card animations */
+            animation: slideInUp 0.6s ease-out calc(1s + var(--card-delay, 0s)) both;
+        }
+
+        .support-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(139, 92, 246, 0.3);
+        }
+
+        .support-card:nth-child(1) { --card-delay: 0s; }
+        .support-card:nth-child(2) { --card-delay: 0.1s; }
+        .support-card:nth-child(3) { --card-delay: 0.2s; }
+        .support-card:nth-child(4) { --card-delay: 0.3s; }
+
+        .support-icon {
+            font-size: 3rem;
+            color: #8b5cf6;
+            margin-bottom: 1rem;
+            /* Added icon animation */
+            transition: all 0.3s ease;
+        }
+
+        .support-card:hover .support-icon {
+            animation: bounce 1s ease-in-out;
+            transform: scale(1.2);
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.8);
+        }
+
+        .support-card h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .support-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            /* Added button effects */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .support-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            /* Added section animations */
+            animation: slideInUp 1s ease-out calc(1.4s + var(--delay, 0s)) both;
+            transition: all 0.3s ease;
+        }
+
+        .support-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .support-section:nth-child(3) { --delay: 0.1s; }
+        .support-section:nth-child(4) { --delay: 0.2s; }
+        .support-section:nth-child(5) { --delay: 0.3s; }
+        .support-section:nth-child(6) { --delay: 0.4s; }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .support-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .support-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">AI REDACTION</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/features">Features</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/help">Help</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="/security">Security</a></li>
+                <li><a href="/support">Support</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero">
+            <h1>SUPPORT</h1>
+            <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.8);">We're here to help you every step of the way</p>
+        </div>
+
+        <div class="support-grid">
+            <div class="support-card">
+                <div class="support-icon">💬</div>
+                <h3>Live Chat</h3>
+                <p>Get instant help from our support team. Available 24/7 for immediate assistance with any questions or issues.</p>
+                <a href="#" class="btn">Start Chat</a>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">📧</div>
+                <h3>Email Support</h3>
+                <p>Send us a detailed message and we'll get back to you within 24 hours with a comprehensive solution.</p>
+                <a href="/contact" class="btn">Send Email</a>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">📚</div>
+                <h3>Knowledge Base</h3>
+                <p>Browse our comprehensive guides, tutorials, and frequently asked questions to find answers quickly.</p>
+                <a href="/help" class="btn">Browse Guides</a>
+            </div>
+
+            <div class="support-card">
+                <div class="support-icon">🎥</div>
+                <h3>Video Tutorials</h3>
+                <p>Watch step-by-step video guides to learn how to use all features of our AI redaction tool effectively.</p>
+                <a href="#" class="btn">Watch Videos</a>
+            </div>
+        </div>
+
+        <div class="support-section">
+            <h2>Common Support Topics</h2>
+            <p>Here are the most common issues our users need help with:</p>
+            <ul>
+                <li><strong>Getting Started:</strong> How to upload and process your first image</li>
+                <li><strong>Camera Issues:</strong> Troubleshooting camera access and permissions</li>
+                <li><strong>Processing Problems:</strong> What to do if redaction isn't working properly</li>
+                <li><strong>File Formats:</strong> Supported image and video formats</li>
+                <li><strong>Manual Blur:</strong> How to use manual editing tools effectively</li>
+                <li><strong>Download Issues:</strong> Problems saving processed images</li>
+                <li><strong>Privacy Concerns:</strong> Understanding our data handling practices</li>
+                <li><strong>Account Management:</strong> Managing your account and preferences</li>
+            </ul>
+        </div>
+
+        <div class="support-section">
+            <h2>Response Times</h2>
+            <p>We're committed to providing fast, helpful support:</p>
+            <ul>
+                <li><strong>Live Chat:</strong> Immediate response during business hours</li>
+                <li><strong>Email Support:</strong> Within 24 hours</li>
+                <li><strong>Technical Issues:</strong> Within 4 hours for critical problems</li>
+                <li><strong>Feature Requests:</strong> Within 48 hours with timeline updates</li>
+            </ul>
+        </div>
+
+        <div class="support-section">
+            <h2>Enterprise Support</h2>
+            <p>Need dedicated support for your organization? Our enterprise support includes:</p>
+            <ul>
+                <li>Dedicated account manager</li>
+                <li>Priority technical support</li>
+                <li>Custom integration assistance</li>
+                <li>Training sessions for your team</li>
+                <li>SLA guarantees</li>
+                <li>24/7 phone support</li>
+            </ul>
+            <p>Contact us at enterprise@airedaction.com to learn more about our enterprise support options.</p>
+        </div>
+
+        <div class="support-section">
+            <h2>Report a Bug</h2>
+            <p>Found a bug or issue? Help us improve by reporting it:</p>
+            <ul>
+                <li>Describe what you were trying to do</li>
+                <li>Include steps to reproduce the issue</li>
+                <li>Mention your browser and operating system</li>
+                <li>Attach screenshots if helpful</li>
+            </ul>
+            <p>Send bug reports to bugs@airedaction.com for fastest resolution.</p>
+        </div>
+    </main>
+</body>
+</html>

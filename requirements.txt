@@ -1,0 +1,8 @@
+opencv-python
+pytesseract
+pdf2image
+pymupdf
+pyzbar
+
+flask==2.3.3
+Werkzeug==2.3.7

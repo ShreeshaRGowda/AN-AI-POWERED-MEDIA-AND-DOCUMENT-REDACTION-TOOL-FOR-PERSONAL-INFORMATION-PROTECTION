@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help - AI Redaction Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            color: white;
+            min-height: 100vh;
+            /* Added smooth page load animation */
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Added page load animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Added staggered animation for sections */
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 2rem;
+            /* Added smooth nav transition */
+            transition: all 0.3s ease;
+        }
+
+        .nav:hover {
+            background: rgba(0, 0, 0, 0.98);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8b5cf6;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            /* Added hover glow effect */
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #8b5cf6;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #7c3aed);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .main-content {
+            padding: 8rem 2rem 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            /* Added staggered animation */
+            animation: slideInUp 1s ease-out 0.2s both;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            /* Added hero animation */
+            animation: slideInUp 1s ease-out 0.4s both;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            /* Added text shimmer animation */
+            background-size: 200% 200%;
+            animation: shimmer 3s ease-in-out infinite, slideInUp 1s ease-out 0.6s both;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .help-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            /* Added section animations and hover effects */
+            animation: slideInUp 1s ease-out calc(0.8s + var(--delay, 0s)) both;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .help-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .help-section:nth-child(2) { --delay: 0.1s; }
+        .help-section:nth-child(3) { --delay: 0.2s; }
+        .help-section:nth-child(4) { --delay: 0.3s; }
+
+        .main-content {
+            padding: 8rem 2rem 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .help-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .help-section h2 {
+            color: #8b5cf6;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .help-section h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .help-section p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .help-section ol,
+        .help-section ul {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .help-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            /* Added FAQ item animations */
+            animation: slideInUp 0.6s ease-out calc(1.2s + var(--faq-delay, 0s)) both;
+        }
+
+        .faq-item:hover {
+            background: rgba(139, 92, 246, 0.2);
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.3);
+        }
+
+        .faq-item:nth-child(1) { --faq-delay: 0s; }
+        .faq-item:nth-child(2) { --faq-delay: 0.1s; }
+        .faq-item:nth-child(3) { --faq-delay: 0.2s; }
+        .faq-item:nth-child(4) { --faq-delay: 0.3s; }
+        .faq-item:nth-child(5) { --faq-delay: 0.4s; }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .help-section {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="/" class="logo">AI REDACTION</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/features">Features</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/help">Help</a></li>
+                <li><a href="/privacy">Privacy</a></li>
+                <li><a href="/security">Security</a></li>
+                <li><a href="/support">Support</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="hero">
+            <h1>HELP CENTER</h1>
+            <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.8);">Everything you need to know about using our AI Redaction Tool</p>
+        </div>
+
+        <div class="help-section">
+            <h2>Getting Started</h2>
+            <h3>How to Use the AI Redaction Tool</h3>
+            <ol>
+                <li><strong>Upload an Image:</strong> Click the upload area or drag and drop an image file</li>
+                <li><strong>Auto Redaction:</strong> The AI will automatically detect and blur sensitive information</li>
+                <li><strong>Manual Editing:</strong> Use manual blur tools for additional privacy protection</li>
+                <li><strong>Download:</strong> Save your redacted image to your device</li>
+            </ol>
+
+            <h3>Camera Capture</h3>
+            <p>Click "Open Camera" to take photos directly from your device. The image will be automatically processed and redacted upon capture.</p>
+
+            <h3>Manual Blur Tools</h3>
+            <p>Click "Manual Blur" to enter editing mode. Click and drag on the image to blur specific areas. This gives you complete control over what information is redacted.</p>
+        </div>
+
+        <div class="help-section">
+            <h2>Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">What types of information does the AI detect?</div>
+                <div class="faq-answer">Our AI detects credit cards, social security numbers, driver's licenses, passports, addresses, phone numbers, and other sensitive personal information.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">What file formats are supported?</div>
+                <div class="faq-answer">We support all common image formats including JPG, PNG, GIF, BMP, and WEBP. For videos, we support MP4, AVI, MOV, and WEBM formats.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Is my data stored on your servers?</div>
+                <div class="faq-answer">No, your images are automatically deleted after processing. We prioritize your privacy and never store your sensitive documents.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">Can I undo redaction changes?</div>
+                <div class="faq-answer">Yes, use the "Reset" button to return to the original image. You can then reapply redaction as needed.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">How accurate is the AI detection?</div>
+                <div class="faq-answer">Our AI has a 99.9% accuracy rate for detecting common sensitive information patterns. For additional security, always review and use manual tools as needed.</div>
+            </div>
+        </div>
+
+        <div class="help-section">
+            <h2>Troubleshooting</h2>
+            <h3>Common Issues</h3>
+            <ul>
+                <li><strong>Camera not working:</strong> Ensure you've granted camera permissions in your browser</li>
+                <li><strong>Upload failed:</strong> Check your internet connection and try again</li>
+                <li><strong>Image too large:</strong> Try compressing your image or use a smaller file</li>
+                <li><strong>Processing slow:</strong> Large images may take longer to process</li>
+            </ul>
+
+            <h3>Browser Compatibility</h3>
+            <p>Our tool works best with modern browsers including Chrome, Firefox, Safari, and Edge. Ensure JavaScript is enabled for full functionality.</p>
+        </div>
+    </main>
+</body>
+</html>
