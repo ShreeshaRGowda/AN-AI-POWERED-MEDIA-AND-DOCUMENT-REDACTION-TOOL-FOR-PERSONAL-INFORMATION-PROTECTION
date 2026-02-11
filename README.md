@@ -335,7 +335,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 For support, please:
 - Open an issue on GitHub
 - Contact via the support page in the application
-- Email: [Your support email]
+- Email: shreeshagri04@gmail.com
 
 ---
 
